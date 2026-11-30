@@ -182,6 +182,27 @@ Ne pas mettre un seul booléen Q1_0_supported. Utiliser une matrice format × op
 
 Le dépôt htp-npu-runtime contient des rapports et une archive runtime datés de septembre 2026, notamment des résultats HTP, GPU, MTP et thermiques. Ces données aident à définir les protocoles de benchmark et les contrôles de température. Elles ne constituent pas une mesure de Q1_0 et ne doivent pas être réutilisées comme résultat Q1_0. [rapport archive](https://github.com/gat45/htp-npu-runtime/blob/main/RAPPORT_ARCHIVE_RUNTIME_16TPS_20260902.md) [README runtime](https://github.com/gat45/htp-npu-runtime/blob/main/README.md)
 
+
+
+### 7.4 Systèmes voisins : preuve de principe, pas équivalence
+
+| Projet | Cible / format | Ce qu'il démontre | Ce qu'il ne démontre pas | Source |
+|---|---|---|---|---|
+| ENERZAi BitNet | QCS6490 Hexagon via QNN, BitNet b1.58 2B | Des kernels ternaires personnalisés peuvent être exécutés sur une génération Qualcomm Hexagon | Pas SM8850/V81, pas Q1_0 GGML, pas le même modèle ni le même runtime | https://enerzai.com/resources/blog/running-bitnet-on-qualcomm-hexagon-with-custom-1.58-kernels |
+| HTP-LLM | Snapdragon X Elite, Hexagon V73, Bonsai | Portage expérimental Bonsai vers HTP et analyse des étapes Hadamard | La documentation indique golden test non passé et FWHT DSP non achevée ; pas de modèle end-to-end validé dans cet état | https://github.com/aakar-mutha/htp-llm |
+| QVAC | Android Adreno/Mali et Vulkan, BitNet TQ1/TQ2 | Runtime Vulkan low-bit sur GPU mobile | Pas de preuve de support des metadata Hadamard Prism ni de calcul Hexagon HTP | https://github.com/tetherto/qvac-rnd-fabric-llm-bitnet |
+| TokForge | Android, Adreno/Vulkan et CPU, modèles Bonsai | Route Android de test Bonsai et mesure GPU/CPU par téléphone | Les mesures Bonsai 27B connues ne sont pas sur CPH2747/SM8850 ; ce n'est pas le kernel HTP Q1_0 | https://tokforge.ai/docs/methodology/ |
+| MixFold | SM8850 / Hexagon V81, W2-SEQ/W3 | Résultats publiés de quantification mixte et kernels mobiles sur la même génération de SoC | Ce n'est pas Q1_0 ni un runtime BitNet/Bonsai | https://arxiv.org/abs/2611.26976 |
+
+Ces systèmes sont des points de comparaison. Ils ne doivent pas être regroupés sous « support 1-bit HTP ». Il faut enregistrer séparément SoC, version HTP, format, activations, layout, runtime, modèle et preuve de test.
+
+Références complémentaires :
+- ENERZAi, article du 17 avril 2026 : https://enerzai.com/resources/blog/running-bitnet-on-qualcomm-hexagon-with-custom-1.58-kernels
+- HTP-LLM, README et plan : https://github.com/aakar-mutha/htp-llm/blob/main/docs/ternary-bonsai-htp-port.md
+- QVAC : https://github.com/tetherto/qvac-fabric-llm.cpp
+- TokForge : https://tokforge.ai/docs/how-to/ et https://tokforge.ai/leaderboard/
+- Qualcomm QAIRT / QNN overview : https://docs.qualcomm.com/nav/home/QNN_general_overview.html?product=924033590759186372
+
 ## 8. Qualité modèle et interprétation des benchmarks
 
 Le README snap1bit indique que Nanbeige 4.2-3B quantifié naïvement en Q1_0 atteint environ 2,1×10^8 de perplexité sur CPU et HTP, tandis que le contrôle Q4_K_M est proche de 40 dans le protocole WikiText-2 court utilisé. L'accord CPU/HTP pointe vers une perte de qualité de quantification, pas vers une divergence de kernel. [snap1bit README](https://github.com/gat45/snap1bit/blob/main/README.md)
