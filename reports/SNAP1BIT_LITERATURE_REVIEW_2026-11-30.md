@@ -168,6 +168,16 @@ Année : 2026. Citation count : non collecté dans cet audit.
 Les PR upstream #30122 et #30627 sont les sources logicielles les plus directement applicables à ton appareil. Elles ajoutent Q1_0/Q2_0 pour HVX/HMX et les opérations Hadamard/GET_ROWS. Les PR signalent des tests V81 et SM8850. C'est une preuve plus proche de ta cible que les démonstrations BitNet CPU ou GPU.  
 Sources : https://github.com/ggml-org/llama.cpp/pull/30122 ; https://github.com/ggml-org/llama.cpp/pull/30627
 
+
+
+### 5.5 Systèmes voisins à ne pas confondre
+
+- **ENERZAi BitNet on Hexagon** : article du 17 avril 2026 décrivant BitNet b1.58 2B sur QCS6490 Hexagon via QNN et kernels personnalisés. C'est une preuve de principe sur une autre puce et un autre modèle, pas une preuve Q1_0 sur SM8850. https://enerzai.com/resources/blog/running-bitnet-on-qualcomm-hexagon-with-custom-1.58-kernels
+- **HTP-LLM** : portage Bonsai sur Snapdragon X Elite / Hexagon V73. Son plan indique que le golden test n'a pas passé et que l'étape FWHT DSP n'est pas terminée dans la révision décrite. Ce projet n'est donc pas une validation complète sur V81. https://github.com/aakar-mutha/htp-llm/blob/main/docs/ternary-bonsai-htp-port.md
+- **QVAC** : runtime BitNet ternaire via Vulkan sur GPU Android Adreno/Mali. Il ne prouve pas le support des metadata Hadamard Prism sur Hexagon. https://github.com/tetherto/qvac-rnd-fabric-llm-bitnet
+- **TokForge** : runtime Android pour les modèles Bonsai avec vérification CPU/GPU et mesure par appareil. Les mesures connues de Bonsai 27B ne constituent pas une mesure sur CPH2747/SM8850. https://tokforge.ai/docs/methodology/ ; https://tokforge.ai/leaderboard/
+- **PowerBench** : étude comparative des runtimes mobiles CPU/GPU/NPU et de leurs coûts de synchronisation/énergie. Utile pour le protocole de mesure, pas une preuve Q1_0. https://arxiv.org/abs/2607.05475
+
 ## 6. Travaux 2025–2026
 
 ### 6.1 BTC-LLM: Efficient Sub-1-Bit LLM Quantization via Learnable Transformation and Binary Codebook (ACL 2026)
